@@ -4,7 +4,7 @@ import { Footer } from "../components/Footer";
 import { ALL_SERVICES } from "../components/ServicesSection";
 import { ServiceIcon } from "../components/ServiceIcons";
 import type { ServiceIconKey } from "../components/ServiceIcons";
-//import { useDocumentTitle } from "../hooks/useDocumentTitle";
+import { Link } from "react-router-dom";
 import { useSeoMetadata } from "../hooks/useSeoMetadata";
 
 export function ServicesPage() {
@@ -32,36 +32,59 @@ export function ServicesPage() {
 
           {/* Сетка всех услуг с теми же карточками и иконками */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {ALL_SERVICES.map((service) => (
-              <article
-                key={service.name}
-                className="
-                  border border-border
-                  rounded-xl
-                  bg-card
-                  p-6
-                  shadow-sm
-                  hover:border-primary/70 hover:shadow-md
-                  transition-colors transition-shadow
-                "
-              >
-                <div className="w-16 h-16 rounded-lg border border-border mb-4 flex items-center justify-center bg-primary/5">
-                  <ServiceIcon type={service.icon as ServiceIconKey} />
-                </div>
+            {ALL_SERVICES.map((service) => {
+              const isEngineRepair = service.name === "Ремонт двигателей";
+              const isAutoElektrik = service.name === "Ремонт автоэлектрики грузовиков";
 
-                <h2 className="text-base md:text-lg font-semibold text-foreground mb-3">
-                  {service.name}
-                </h2>
+              const card = (
+                <article
+                  key={service.name}
+                  className="
+                    border border-border
+                    rounded-xl
+                    bg-card
+                    p-6
+                    shadow-sm
+                    hover:border-primary/70 hover:shadow-md
+                    transition-colors transition-shadow
+                  "
+                >
+                  <div className="w-16 h-16 rounded-lg border border-border mb-4 flex items-center justify-center bg-primary/5">
+                    <ServiceIcon type={service.icon as ServiceIconKey} />
+                  </div>
 
-                <p className="text-sm text-muted-foreground mb-4">
-                  {service.shortDescription}
-                </p>
+                  <h2 className="text-base md:text-lg font-semibold text-foreground mb-3">
+                    {service.name}
+                  </h2>
 
-                <div className="text-sm font-semibold text-foreground">
-                  {service.price}
-                </div>
-              </article>
-            ))}
+                  <p className="text-sm text-muted-foreground mb-4">
+                    {service.shortDescription}
+                  </p>
+
+                  <div className="text-sm font-semibold text-foreground">
+                    {service.price}
+                  </div>
+                </article>
+              );
+
+              if (isEngineRepair) {
+                return (
+                  <Link to="/dvigateli" key={service.name} className="block hover:no-underline">
+                    {card}
+                  </Link>
+                );
+              }
+
+              if (isAutoElektrik) {
+                return (
+                  <Link to="/avtoelektrik" key={service.name} className="block hover:no-underline">
+                    {card}
+                  </Link>
+                );
+              }
+
+              return card;
+            })}
           </div>
         </div>
       </main>

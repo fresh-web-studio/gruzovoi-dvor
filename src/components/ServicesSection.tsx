@@ -70,6 +70,12 @@ export const HOME_SERVICES: Service[] = [
 // ПОЛНАЯ БАЗА УСЛУГ (для страницы Услуги)
 export const ALL_SERVICES: Service[] = [
   {
+    name: "Ремонт двигателей",
+    price: "от 30 000 ₽",
+    icon: "engineOil",
+    shortDescription: "Полная диагностика, ремонт и восстановление двигателей грузовиков.",
+  },
+  {
     name: "Ремонт автоэлектрики грузовиков",
     price: "от 3 000 ₽/час",
     icon: "starter",
